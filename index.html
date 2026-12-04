@@ -110,7 +110,7 @@
     <p class="sub">VoiceAI Pro answers your phone the way your best office person would — 24 hours a day, including the after-hours and weekend calls most service companies lose. It's not a demo or a concept: it has been live at CNY Sealing &amp; Paving in Syracuse, NY since May 2026.</p>
     <a class="btn" href="#demo">Book a 20-minute demo</a>
     <!-- One-pager PDF will be hosted alongside this page; point this link at the PDF file once uploaded. -->
-    <a class="paper" href="#">Prefer paper? Download the one-pager (PDF)</a>
+    <a class="paper" href="VoiceAI-Pro-One-Pager.pdf">Prefer paper? Download the one-pager (PDF)</a>
     <!-- DEMO LINE (future): once a demo phone number exists, add a "Call and try it yourself" element here. Do not publish a number yet. -->
   </div>
 </div>
@@ -236,28 +236,9 @@
       <h2>Book a demo</h2>
       <p><strong>Hear the same system CNY's own customers talk to.</strong></p>
       <p style="color:var(--muted);margin-top:8px">A demo is 20 minutes with John Centore, the owner of CNY Sealing &amp; Paving — the company VoiceAI Pro runs in every day. You'll hear real calls it has handled and see the customer system behind it.</p>
-      <!-- FORM WIRING (pipeline/calendar step): this form is not yet connected to a backend.
-           When the endpoint is ready, POST submissions to it so each one creates a pipeline
-           tracker entry and a calendar hold with a prep note for John. -->
-      <form id="demoForm" action="#" method="post">
-        <label>Your name
-          <input type="text" name="name" required autocomplete="name">
-        </label>
-        <label>Company
-          <input type="text" name="company" required autocomplete="organization">
-        </label>
-        <label>Phone
-          <input type="tel" name="phone" required autocomplete="tel">
-        </label>
-        <label>Email
-          <input type="email" name="email" required autocomplete="email">
-        </label>
-        <label class="full">Best time to reach you
-          <input type="text" name="best_time" placeholder="e.g. Weekday mornings, or Tuesday after 3">
-        </label>
-        <button type="submit">Request my demo</button>
-      </form>
-      <div class="thanks" id="demoThanks">Thanks — we'll call you to set up your demo.</div>
+      <!-- Demo requests go to the Google Form; responses land in the "Demo Requests — Pipeline Intake" sheet. -->
+      <p style="margin-top:22px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdytcK0j6ySJLSCwWQyl5-pYEvOua1UMq5az_esWcyqE9NDeQ/viewform" target="_blank" rel="noopener" style="display:inline-block;font-size:17px;padding:14px 28px">Request my demo</a></p>
+      <p style="color:var(--muted);margin-top:10px;font-size:14px">Two minutes to fill out — we'll call you to set up your demo.</p>
     </div>
   </div>
 </section>
@@ -268,14 +249,6 @@
     <p style="margin-top:6px">VoiceAI Pro is live at CNY Sealing &amp; Paving, Syracuse NY. Figures from live system records, Dec 2026.</p>
   </div>
 </footer>
-
-<script>
-  document.getElementById('demoForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    this.style.display = 'none';
-    document.getElementById('demoThanks').style.display = 'block';
-  });
-</script>
 
 </body>
 </html>
