@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceAI Pro — The phone, answered. Always. | voiceai.pro</title>
+<meta name="description" content="VoiceAI Pro answers your phone 24/7 — after-hours and weekends included. Live at CNY Sealing & Paving in Syracuse, NY since May 2026.">
+<style>
+  :root{
+    --accent:#0e7a6d;
+    --accent-dark:#0a5a50;
+    --accent-light:#e6f4f1;
+    --ink:#1c2530;
+    --muted:#5a6a78;
+    --bg:#ffffff;
+    --bg-alt:#f2f8f6;
+    --border:#d3e5e0;
+    --radius:10px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent)}
+  /* Header */
+  header{border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;flex-wrap:wrap;gap:10px}
+  .logo{font-size:22px;font-weight:800;color:var(--accent-dark);text-decoration:none;letter-spacing:-.02em}
+  .logo span{color:var(--accent);font-weight:600;font-size:14px;display:block;letter-spacing:0}
+  .nav nav a{margin-left:20px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600}
+  .nav nav a:hover{color:var(--accent)}
+  .nav nav a.cta{background:var(--accent);color:#fff;padding:9px 16px;border-radius:6px}
+  .nav nav a.cta:hover{background:var(--accent-dark)}
+  /* Hero */
+  .hero{background:linear-gradient(180deg,var(--accent-light),#fff);padding:64px 0 48px}
+  .hero h1{font-size:40px;line-height:1.15;letter-spacing:-.02em;color:var(--accent-dark);max-width:760px}
+  .hero p.sub{font-size:19px;color:var(--muted);max-width:720px;margin:18px 0 28px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:8px;font-size:17px}
+  .btn:hover{background:var(--accent-dark)}
+  .hero .paper{display:block;margin-top:14px;font-size:15px}
+  /* Sections */
+  section{padding:52px 0}
+  section.alt{background:var(--bg-alt)}
+  h2{font-size:28px;letter-spacing:-.01em;color:var(--accent-dark);margin-bottom:8px}
+  .lead{color:var(--muted);max-width:720px;margin-bottom:28px}
+  /* Proof */
+  .proof{background:var(--accent-dark);color:#fff;border-radius:var(--radius);padding:32px}
+  .proof h2{color:#fff}
+  .proof p{max-width:820px;color:#d7ece8}
+  .proof strong{color:#fff}
+  /* Feature grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  .card h3{font-size:18px;color:var(--accent-dark);margin-bottom:6px}
+  .card p{color:var(--muted);font-size:16px}
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  .step .num{display:inline-block;background:var(--accent);color:#fff;font-weight:800;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;margin-bottom:10px}
+  .step h3{font-size:17px;color:var(--accent-dark);margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15.5px}
+  /* Pricing table */
+  .ptable-wrap{overflow-x:auto}
+  .ptable{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .ptable th,.ptable td{padding:13px 16px;text-align:left;font-size:16px;border-bottom:1px solid var(--border);vertical-align:top}
+  .ptable th{background:var(--accent-dark);color:#fff;font-size:15px;white-space:nowrap}
+  .ptable tr:last-child td{border-bottom:none}
+  .ptable td.price{font-weight:700;color:var(--accent-dark);white-space:nowrap}
+  .pnote{margin-top:16px;color:var(--muted);max-width:720px}
+  .pnote strong{color:var(--ink)}
+  /* Form */
+  .demo-box{background:#fff;border:2px solid var(--accent);border-radius:var(--radius);padding:30px}
+  .demo-box h2{margin-bottom:4px}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  form label{font-size:14px;font-weight:600;color:var(--accent-dark);display:block}
+  form input{width:100%;margin-top:5px;padding:11px 12px;border:1px solid var(--border);border-radius:6px;font-size:16px;font-family:inherit}
+  form input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+  form .full{grid-column:1/-1}
+  form button{grid-column:1/-1;background:var(--accent);color:#fff;border:none;font-size:17px;font-weight:700;padding:14px;border-radius:8px;cursor:pointer}
+  form button:hover{background:var(--accent-dark)}
+  .thanks{display:none;background:var(--accent-light);border:1px solid var(--accent);border-radius:8px;padding:18px;margin-top:20px;color:var(--accent-dark);font-weight:600}
+  /* Footer */
+  footer{border-top:1px solid var(--border);background:var(--bg-alt);padding:28px 0;color:var(--muted);font-size:14.5px}
+  footer strong{color:var(--ink)}
+  @media (max-width:720px){
+    .hero h1{font-size:30px}
+    .grid,.steps,form{grid-template-columns:1fr}
+    .nav nav a{margin-left:12px}
+    section{padding:38px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">VoiceAI Pro<span>The phone, answered. Always.</span></a>
+    <nav>
+      <a href="#features">What it does</a>
+      <a href="#addons">Add-ons</a>
+      <a href="#how">How it works</a>
+      <a class="cta" href="#demo">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Your phone, answered on the first ring. At 2 PM or 2 AM.</h1>
+    <p class="sub">VoiceAI Pro answers your phone the way your best office person would — 24 hours a day, including the after-hours and weekend calls most service companies lose. It's not a demo or a concept: it has been live at CNY Sealing &amp; Paving in Syracuse, NY since May 2026.</p>
+    <a class="btn" href="#demo">Book a 20-minute demo</a>
+    <!-- One-pager PDF will be hosted alongside this page; point this link at the PDF file once uploaded. -->
+    <a class="paper" href="#">Prefer paper? Download the one-pager (PDF)</a>
+    <!-- DEMO LINE (future): once a demo phone number exists, add a "Call and try it yourself" element here. Do not publish a number yet. -->
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="proof">
+      <h2>Proven in a real business</h2>
+      <p>Since May 2026, VoiceAI Pro has answered and logged <strong>1,652 calls</strong> at CNY Sealing &amp; Paving — every one recorded, transcribed, and summarized. Every call lands in a real customer system that now holds <strong>7,668 contacts</strong>, with each customer's calls, texts, and notes in one place. One saved after-hours job can cover the month — and after-hours callers are exactly the ones most companies never talk to.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="features">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="lead">The core — every company gets this.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Answers 24/7 and takes a complete intake</h3>
+        <p>Name, phone, email, service address, and what the job is. Nothing gets scribbled on a sticky note or lost in a voicemail box.</p>
+      </div>
+      <div class="card">
+        <h3>Recognizes your regulars</h3>
+        <p>Callers are recognized by their phone number and greeted by name when they call back.</p>
+      </div>
+      <div class="card">
+        <h3>Routes estimate requests your way</h3>
+        <p>Instant online estimate, on-site visit, or office callback — set up the way your business runs, and the caller gets a confirmation number before they hang up.</p>
+      </div>
+      <div class="card">
+        <h3>Reaches a human the right way</h3>
+        <p>During business hours it transfers live to your team. After hours it offers a text or email handoff, or takes a voicemail. And it never guesses at a price — pricing questions go to your team, every time.</p>
+      </div>
+      <div class="card">
+        <h3>Every call in one place</h3>
+        <p>Recordings, transcripts, and summaries in your customer system, searchable by customer. Your customers sync in from QuickBooks automatically, and nothing is ever written back into your books unless you ask.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="addons">
+  <div class="wrap">
+    <h2>Add-ons — take only what you need</h2>
+    <p class="lead">The core answers your phone and runs your customer list. Everything below is optional.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Lead generation</h3>
+        <p>Outbound campaigns to build your pipeline.</p>
+      </div>
+      <div class="card">
+        <h3>Reviews</h3>
+        <p>Review requests and management, handled for you.</p>
+      </div>
+      <div class="card">
+        <h3>Social media</h3>
+        <p>Posts built from your own jobs.</p>
+      </div>
+      <div class="card">
+        <h3>Call coaching</h3>
+        <p>Scoring and coaching from your team's real calls.</p>
+      </div>
+      <div class="card">
+        <h3>Lead follow-up</h3>
+        <p>Automated follow-up sequences, set up and switched on for you.</p>
+      </div>
+      <div class="card">
+        <h3>Quotes &amp; proposals</h3>
+        <p>Build and send proposals from the same system.</p>
+      </div>
+      <div class="card">
+        <h3>Job pipeline</h3>
+        <p>A job board that tracks work from first call to done.</p>
+      </div>
+      <div class="card">
+        <h3>Extra line or second location</h3>
+        <p>For companies with more than one number or shop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps" style="margin-top:24px">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>We come to you</h3>
+        <p>Setup happens in person. We sit down with you, learn how your calls should be handled — your services, your hours, your routing — and build your system around it.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>Your line goes live</h3>
+        <p>Callers hear a receptionist who knows your business, day or night. You see every call, text, and booking in one place.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>First clients get 2 weeks free</h3>
+        <p>We're opening this up to a small number of local companies first. Your first two weeks are free, with setup included — and before you start, we agree in writing on what success looks like, so you can judge it yourself at day 14. If it's not working, you keep your data and we part ways.</p>
+      </div>
+    </div>
+    <h2 style="margin-top:44px">Pricing</h2>
+    <p class="lead">Pricing is by team size. The core is below; add-ons are priced on top, and you only pay for the ones you turn on — you never pay for features you don't use.</p>
+    <div class="ptable-wrap">
+      <table class="ptable">
+        <tr><th>Team size</th><th>VoiceAI Pro core</th><th>One-time setup</th><th>VoiceAI Pro + CrewClock together</th></tr>
+        <tr><td>1–5 employees</td><td class="price">$397/mo</td><td>$895</td><td><strong>$547/mo</strong> — saves $97/mo vs separate</td></tr>
+        <tr><td>6–10 employees</td><td class="price">$497/mo</td><td>$1,195</td><td><strong>$697/mo</strong> — saves $97/mo vs separate</td></tr>
+        <tr><td>11–25 employees</td><td class="price">$797/mo</td><td>$1,795</td><td><strong>$1,047/mo</strong> — saves $197/mo vs separate</td></tr>
+        <tr><td>26–50 employees</td><td class="price">$1,197/mo</td><td>$2,695</td><td><strong>$1,597/mo</strong> — saves $247/mo vs separate</td></tr>
+        <tr><td>51+ employees</td><td colspan="3">Custom — talk to us.</td></tr>
+      </table>
+    </div>
+    <p class="pnote"><strong>First clients: setup waived + first 2 weeks free.</strong> We're opening VoiceAI Pro to a small number of local companies first — for those first clients, the setup fee above is waived and the first two weeks are free.</p>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="demo-box">
+      <h2>Book a demo</h2>
+      <p><strong>Hear the same system CNY's own customers talk to.</strong></p>
+      <p style="color:var(--muted);margin-top:8px">A demo is 20 minutes with John Centore, the owner of CNY Sealing &amp; Paving — the company VoiceAI Pro runs in every day. You'll hear real calls it has handled and see the customer system behind it.</p>
+      <!-- FORM WIRING (pipeline/calendar step): this form is not yet connected to a backend.
+           When the endpoint is ready, POST submissions to it so each one creates a pipeline
+           tracker entry and a calendar hold with a prep note for John. -->
+      <form id="demoForm" action="#" method="post">
+        <label>Your name
+          <input type="text" name="name" required autocomplete="name">
+        </label>
+        <label>Company
+          <input type="text" name="company" required autocomplete="organization">
+        </label>
+        <label>Phone
+          <input type="tel" name="phone" required autocomplete="tel">
+        </label>
+        <label>Email
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label class="full">Best time to reach you
+          <input type="text" name="best_time" placeholder="e.g. Weekday mornings, or Tuesday after 3">
+        </label>
+        <button type="submit">Request my demo</button>
+      </form>
+      <div class="thanks" id="demoThanks">Thanks — we'll call you to set up your demo.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>VoiceAI Pro</strong> — A Centore's AI Solutions product.</p>
+    <p style="margin-top:6px">VoiceAI Pro is live at CNY Sealing &amp; Paving, Syracuse NY. Figures from live system records, Dec 2026.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('demoForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('demoThanks').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
