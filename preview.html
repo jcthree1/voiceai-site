@@ -117,6 +117,25 @@
   .custom{margin-top:16px;border:1px dashed var(--line);border-radius:var(--radius);padding:18px 22px;font-weight:700;color:#cfe4de;background:rgba(45,212,191,.05)}
   .pnote{margin-top:16px;color:var(--muted);max-width:760px}
   .pnote strong{color:var(--ink)}
+  /* Feature checklist */
+  .feat-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 38px}
+  .feat{list-style:none}
+  .feat li{position:relative;padding:8px 0 8px 30px;border-bottom:1px solid var(--line2);color:#cfe4de;font-size:15.5px}
+  .feat li:before{content:"✓";position:absolute;left:2px;top:8px;color:var(--teal);font-weight:800}
+  .feat li b{color:#fff;font-weight:700}
+  .feat-h{font-size:19px;font-weight:750;margin:26px 0 6px}
+  .feat-h:first-of-type{margin-top:4px}
+  /* Industries */
+  .ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .ind{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:17px 19px;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+  .ind:hover{transform:translateY(-3px);border-color:var(--line);background:rgba(255,255,255,.07)}
+  .ind h3{font-size:16.5px;font-weight:750;margin-bottom:3px}
+  .ind p{color:var(--muted);font-size:14px;line-height:1.5}
+  /* Custom list (inside proof panel) */
+  .cust{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 32px;margin-top:16px}
+  .cust li{position:relative;padding:6px 0 6px 27px;color:#cfe4de;font-size:15.5px}
+  .cust li:before{content:"✓";position:absolute;left:0;top:6px;color:var(--teal);font-weight:800}
+  .cust li b{color:#fff;font-weight:700}
   /* Demo */
   .demo-box{background:linear-gradient(140deg,rgba(14,122,109,.38),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:22px;padding:40px;text-align:left}
   .demo-box p{color:#cfe4de;max-width:700px}
@@ -124,10 +143,10 @@
   /* Footer */
   footer{border-top:1px solid var(--line2);background:var(--bg2);padding:30px 0;color:var(--muted);font-size:14.5px}
   footer strong{color:var(--ink)}
-  @media (max-width:900px){.price-grid{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}.stats .wrap{grid-template-columns:1fr 1fr;gap:20px}}
+  @media (max-width:900px){.price-grid{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}.stats .wrap{grid-template-columns:1fr 1fr;gap:20px}.ind-grid{grid-template-columns:1fr 1fr}.feat-cols{grid-template-columns:1fr}.cust{grid-template-columns:1fr}}
   @media (max-width:720px){
     .hero h1{font-size:31px}.hero-grid{grid-template-columns:1fr}
-    .grid,.price-grid{grid-template-columns:1fr}section{padding:44px 0}
+    .grid,.price-grid,.ind-grid{grid-template-columns:1fr}section{padding:44px 0}
   }
 </style>
 </head>
@@ -138,6 +157,7 @@
     <a class="logo" href="#">Voice<b>AI</b> Pro<small>The phone, answered. Always.</small></a>
     <nav aria-label="Main">
       <a href="#features">What it does</a>
+      <a href="#industries">Industries</a>
       <a href="#addons">Add-ons</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
@@ -243,6 +263,19 @@
       </div>
     </div>
     <p class="lead" style="margin-top:14px;font-size:14px">* Available as add-ons — you only pay for the ones you turn on.</p>
+    <div class="proof reveal" style="margin-top:28px">
+      <p class="kicker">Your business, your way</p>
+      <h3 style="margin:8px 0 8px;font-size:22px">Fully customizable for any business</h3>
+      <p>No two service companies run the same way, so VoiceAI Pro isn't a fixed script. Your services, your hours, your estimate routing, how it greets your regulars, when it hands a caller to a human — all of it is built around how your business actually works, and adjusted as you grow. Need it to work a different way? We build it that way.</p>
+      <ul class="cust">
+        <li><b>Your greeting</b> — and the voice your callers hear</li>
+        <li><b>Your services</b> — and the intake questions asked for each one</li>
+        <li><b>Your business hours</b> — including nights, weekends, and holidays</li>
+        <li><b>Your estimate routing</b> — which services get an online estimate, an on-site visit, or an office callback</li>
+        <li><b>Your transfer rules</b> — who calls go to live, and when</li>
+        <li><b>Your after-hours handling</b> — text or email handoff, voicemail, or a mix</li>
+      </ul>
+    </div>
     <div class="grid" style="margin-top:26px">
       <div class="card reveal">
         <h3>Save money</h3>
@@ -317,6 +350,90 @@
         <p>Recordings, transcripts, and summaries in your customer system, searchable by customer. Your customers sync in from QuickBooks automatically, and nothing is ever written back into your books unless you ask.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="alt" id="all-features">
+  <div class="wrap">
+    <p class="kicker">Everything included</p>
+    <h2 style="margin-top:10px">The complete feature list</h2>
+    <p class="lead">No cherry-picked highlights — this is everything the system does. The core is included for every company; the add-ons are there when you want them.</p>
+    <h3 class="feat-h">In the core — every company gets all of this</h3>
+    <div class="feat-cols">
+      <ul class="feat">
+        <li><b>Answers every call, 24/7</b> — nights, weekends, and holidays</li>
+        <li><b>Answers as your company's receptionist</b>, in a natural AI voice</li>
+        <li><b>Complete structured intake</b> on every request — name, phone, email, service address, and the job</li>
+        <li><b>Captures the details that matter</b> — residential or commercial, and how the caller found you</li>
+        <li><b>Verifies spelling</b> of names and details, so records are right the first time</li>
+        <li><b>Recognizes returning callers</b> by phone number and greets them by name</li>
+        <li><b>Knows your services, hours, and service area</b> — and answers caller questions about them</li>
+        <li><b>Estimate routing by service</b> — online estimate, on-site visit, or office callback, per your rules</li>
+        <li><b>Books the estimate request</b> and issues a confirmation number</li>
+        <li><b>Callback queue</b> — every request lands in one queue your team can work</li>
+        <li><b>Live transfer</b> to your team during business hours</li>
+      </ul>
+      <ul class="feat">
+        <li><b>After-hours SMS and email handoff</b> to your office — no message dies in a voicemail box</li>
+        <li><b>Voicemail with detection</b>, for callers who prefer to leave one</li>
+        <li><b>Never quotes prices</b> — it captures the lead and routes it, so your team quotes with real information</li>
+        <li><b>Every call recorded</b>, with a full transcript you can read or listen to in seconds</li>
+        <li><b>Automatic summary</b> of every call — the whole conversation in a few sentences</li>
+        <li><b>A success score</b> on every call</li>
+        <li><b>Built-in customer system (CRM)</b> — every caller becomes a contact with their calls, texts, and notes in one profile</li>
+        <li><b>Contacts created automatically</b> — new calls create or match the contact by phone number</li>
+        <li><b>Two-way SMS inbox</b> on your own business line</li>
+        <li><b>After-hours text auto-reply</b></li>
+        <li><b>QuickBooks customer sync</b> — your customers pulled in automatically; nothing is ever written back into your books</li>
+      </ul>
+    </div>
+    <h3 class="feat-h">Available as add-ons — turn on only what you need</h3>
+    <div class="feat-cols">
+      <ul class="feat">
+        <li><b>Lead generation</b> — outbound campaigns that build your pipeline</li>
+        <li><b>Reviews</b> — review requests and management, handled for you</li>
+        <li><b>Social media</b> — posts built from your own jobs</li>
+        <li><b>Call coaching</b> — scoring and coaching from your team's real calls</li>
+        <li><b>Lead follow-up automations</b> — follow-up sequences set up and switched on for you</li>
+      </ul>
+      <ul class="feat">
+        <li><b>Quotes &amp; proposals</b> — build and send proposals from the same system</li>
+        <li><b>Job pipeline</b> — a board that tracks every job from first call to done</li>
+        <li><b>Campaigns</b> — bulk text and email campaigns from your customer list</li>
+        <li><b>Extra voice line or second location</b> — for more than one number or shop</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="wrap">
+    <p class="kicker">Who it's built for</p>
+    <h2 style="margin-top:10px">Built for any business that lives on the phone</h2>
+    <p class="lead">If your customers call you — especially after hours, on weekends, or in an emergency — VoiceAI Pro was built for your kind of business. A few of the trades it fits:</p>
+    <div class="ind-grid">
+      <div class="ind reveal"><h3>Plumbing</h3><p>A 9 PM leak call gets answered, intaken, and booked — not lost to the next plumber in the search results.</p></div>
+      <div class="ind reveal"><h3>HVAC</h3><p>No-heat and no-cool calls are urgent. Every one is answered on the first ring, day or night.</p></div>
+      <div class="ind reveal"><h3>Electrical</h3><p>After-hours trouble calls get a complete intake and a booked visit — not a voicemail nobody hears until morning.</p></div>
+      <div class="ind reveal"><h3>Roofing</h3><p>Storm damage spikes your call volume overnight. Every caller gets through, and every request gets logged.</p></div>
+      <div class="ind reveal"><h3>Landscaping &amp; lawn care</h3><p>Estimate requests come in while you're on a mower. They're captured and routed before you're back at the truck.</p></div>
+      <div class="ind reveal"><h3>Paving &amp; sealcoating</h3><p>Short season, long days. Estimate calls get routed and booked while the crew is on the lot.</p></div>
+      <div class="ind reveal"><h3>Concrete</h3><p>Quote requests and scheduling calls handled while you're on the pour.</p></div>
+      <div class="ind reveal"><h3>Snow &amp; ice management</h3><p>Storm nights flood the phones at 3 AM. Every call is answered and every service request logged.</p></div>
+      <div class="ind reveal"><h3>Pest control</h3><p>New-customer and recurring-service calls answered and booked around the clock.</p></div>
+      <div class="ind reveal"><h3>Tree service</h3><p>Storm work and estimate calls captured with the full job details — weekends included.</p></div>
+      <div class="ind reveal"><h3>Garage doors</h3><p>A broken door is an emergency to the homeowner. Their call gets answered like one.</p></div>
+      <div class="ind reveal"><h3>Appliance repair</h3><p>Customers call three repair shops and book the first one that answers. Be the first one that answers.</p></div>
+      <div class="ind reveal"><h3>Painting</h3><p>Estimate requests taken with the full details while you're up on the ladder.</p></div>
+      <div class="ind reveal"><h3>Fencing</h3><p>Quote calls and site-visit bookings handled while you're on the install.</p></div>
+      <div class="ind reveal"><h3>Property management</h3><p>Tenant and owner calls answered, logged, and routed — nights and weekends included.</p></div>
+      <div class="ind reveal"><h3>Auto repair</h3><p>Appointment and status calls answered while every tech is under a hood.</p></div>
+      <div class="ind reveal"><h3>Septic &amp; well services</h3><p>Backups and no-water calls are emergencies. They're answered and routed like emergencies.</p></div>
+      <div class="ind reveal"><h3>Moving companies</h3><p>People plan moves after work — that's when quote calls come in. They're answered and booked.</p></div>
+      <div class="ind reveal"><h3>General contractors</h3><p>Project inquiries intaken completely and routed to the right person on your team.</p></div>
+      <div class="ind reveal"><h3>Cleaning services</h3><p>New-client quote requests answered and booked while your crews are on site.</p></div>
+    </div>
+    <p class="lead" style="margin-top:22px">Don't see your trade? If your business runs on phone calls, it fits — the system is built around your services, your hours, and your rules, not a fixed script.</p>
   </div>
 </section>
 
