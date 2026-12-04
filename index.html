@@ -169,8 +169,11 @@
           </div>
         </div>
         <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p style="font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);margin:12px 0 2px">▶ Click to listen · 0:54</p>
-        <audio controls preload="none" src="sample-call.mp3" style="width:100%;margin:4px 0 6px" aria-label="Play the sample call"></audio>
+        <button id="playCallBtn" type="button" style="display:block;width:100%;margin:12px 0 6px;background:var(--teal);color:#04241e;border:none;font-size:16px;font-weight:800;padding:14px 18px;border-radius:10px;cursor:pointer">▶ Click here to listen to a live call</button>
+        <audio id="sampleCall" controls preload="none" src="sample-call.mp3" style="width:100%;margin:2px 0 6px" aria-label="Play the sample call"></audio>
+        <script>
+          (function(){var b=document.getElementById('playCallBtn'),a=document.getElementById('sampleCall');if(!b||!a)return;var label='▶ Click here to listen to a live call';b.addEventListener('click',function(){if(a.paused){a.play();}else{a.pause();}});a.addEventListener('play',function(){b.textContent='❚❚ Playing — tap to pause';});a.addEventListener('pause',function(){b.textContent=label;});a.addEventListener('ended',function(){b.textContent=label;});})();
+        </script>
         <div class="transcript">
           <p class="t ai"><b>VoiceAI Pro:</b> “Thanks for calling Riverside Home Services. How can I help you tonight?”</p>
           <p class="t"><b>Mike:</b> “I've got water pooling around my water heater in the basement — it just started tonight, and it's getting worse.”</p>
